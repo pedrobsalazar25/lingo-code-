@@ -4,6 +4,7 @@ import { FadeIn } from './ui/FadeIn';
 import { StudentCertDashboard } from './illustrations/StudentCertDashboard';
 import { GeoCircle } from './illustrations/PopPrimitives';
 import { DriftingCloud, FlyingBird, FloatingEduAsset } from './illustrations/PopAssets';
+import { BrandCharacter } from './illustrations/BrandCharacter';
 
 export function AddOn() {
   const features = [
@@ -18,19 +19,26 @@ export function AddOn() {
   return (
     <section
       id="funcionalidades"
-      className="py-20 md:py-28 relative overflow-hidden bg-[#FFF5E5] border-b-[3px] border-[#071C2C]"
+      className="py-20 md:py-28 relative overflow-hidden bg-[#FFF5E5]"
     >
-      {/* Bauhaus background color panels */}
+      {/* Bauhaus background color panels flowing organically into neighboring sections */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="hidden lg:block absolute top-0 left-0 w-10 h-full bg-[#FFC107]" />
         <div className="hidden lg:block absolute top-0 right-0 w-[34%] h-full bg-[#09B5BD]" />
-        <div className="hidden lg:block absolute top-0 right-0 w-[18%] h-[42%] bg-[#FF3975]" />
+        <div className="hidden lg:block absolute top-0 right-0 w-[18%] h-[42%] bg-[#FF3975] animate-block-shift-alt" />
+        <div className="hidden md:block absolute -bottom-12 left-[22%] w-48 h-24 rounded-t-full bg-[#007D8C] animate-semi-rock" />
         <GeoCircle
           color="#A8D8CC"
           animation="breathe"
           delay="1.4s"
-          className="hidden md:block absolute -bottom-16 left-[18%] w-40 h-40"
-          opacity={0.7}
+          className="hidden md:block absolute -bottom-16 left-[10%] w-44 h-44"
+          opacity={0.75}
+        />
+        <GeoCircle
+          color="#FFC107"
+          animation="orbit"
+          className="hidden lg:block absolute bottom-12 right-[38%] w-10 h-10"
+          opacity={0.85}
         />
       </div>
 
@@ -48,28 +56,30 @@ export function AddOn() {
       />
 
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
-          {/* Left copy & 6 features */}
+        {/* Top row: Copy & 6 feature tiles */}
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-12 md:mb-14">
           <div className="lg:col-span-5">
             <FadeIn>
               <p className="font-display font-bold text-sm text-[#007D8C] mb-3">
                 Add-on especial · Gestión presencial
               </p>
-              <h2 className="font-display font-extrabold text-[clamp(1.9rem,3.4vw,2.85rem)] leading-[1.08] tracking-[-0.025em] text-[#071C2C] mb-4">
+              <h2 className="font-display font-extrabold text-[clamp(2.05rem,3.6vw,3rem)] leading-[1.06] tracking-[-0.026em] text-[#071C2C] mb-4">
                 Sistema de Alumnos y Certificados
               </h2>
             </FadeIn>
             <FadeIn delay={0.15}>
-              <p className="text-[#071C2C]/80 text-base md:text-lg mb-8 leading-relaxed font-medium">
+              <p className="text-[#071C2C]/85 text-base md:text-lg leading-relaxed font-medium">
                 Para academias presenciales que quieren organizar alumnos, asistencia, evaluaciones y certificados{' '}
                 <strong className="text-[#071C2C] font-bold">
                   sin usar una plataforma de clases online compleja.
                 </strong>
               </p>
             </FadeIn>
+          </div>
 
-            <FadeIn delay={0.22}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="lg:col-span-7">
+            <FadeIn delay={0.2}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {features.map((feat) => (
                   <div
                     key={feat.title}
@@ -85,7 +95,7 @@ export function AddOn() {
                       <h3 className="font-display font-bold text-[#071C2C] text-sm leading-tight mb-1">
                         {feat.title}
                       </h3>
-                      <p className="text-xs text-[#071C2C]/70 leading-snug font-medium">
+                      <p className="text-xs text-[#071C2C]/75 leading-snug font-medium">
                         {feat.desc}
                       </p>
                     </div>
@@ -94,23 +104,37 @@ export function AddOn() {
               </div>
             </FadeIn>
           </div>
+        </div>
 
-          {/* Right interactive illustrated dashboard + floating certificate & books PNGs */}
-          <div className="lg:col-span-7 relative">
+        {/* Bottom asymmetrical showcase: academic specialist beside the interactive dashboard */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+          <div className="lg:col-span-4 flex justify-center lg:justify-start">
+            <BrandCharacter
+              variant="certificates"
+              speechText="Tus alumnos, siempre organizados."
+              speechPosition="top-right"
+              ambientDuration="9.2s"
+              ambientDelay="1.4s"
+              parallaxStrength={5}
+              className="w-[240px] sm:w-[275px] lg:w-full max-w-[330px] pt-7"
+            />
+          </div>
+
+          <div className="lg:col-span-8 relative">
             <FloatingEduAsset
               asset="certificate"
               alt="Certificado digital generado"
-              className="hidden sm:block absolute -top-12 -right-4 w-24 lg:w-28 z-30 pointer-events-none"
+              className="hidden sm:block absolute -top-12 -right-3 w-20 lg:w-24 z-30 pointer-events-none"
               duration="6.5s"
             />
             <FloatingEduAsset
               asset="books"
               alt="Libros educativos"
-              className="hidden sm:block absolute -bottom-10 -left-6 w-24 lg:w-28 z-30 pointer-events-none"
+              className="hidden sm:block absolute -bottom-10 -right-4 w-20 lg:w-24 z-30 pointer-events-none"
               variant="alt"
               delay="1.2s"
             />
-            <FadeIn delay={0.25} direction="left">
+            <FadeIn delay={0.22} direction="left">
               <StudentCertDashboard />
             </FadeIn>
           </div>

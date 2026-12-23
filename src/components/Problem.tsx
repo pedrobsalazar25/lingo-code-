@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { MousePointerClick, Zap, TimerReset } from 'lucide-react';
 import { FadeIn } from './ui/FadeIn';
 import { GeoCircle } from './illustrations/PopPrimitives';
@@ -7,6 +8,13 @@ import { useMouseParallax } from '../hooks/useMouseParallax';
 
 export function Problem() {
   const { x, y } = useMouseParallax();
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const nyParallaxY = useTransform(scrollYProgress, [0, 1], [32, -26]);
+  const sunParallaxY = useTransform(scrollYProgress, [0, 1], [-24, 32]);
 
   const cards = [
     {
@@ -36,32 +44,32 @@ export function Problem() {
   ];
 
   return (
-    <section className="py-20 md:pt-28 md:pb-36 lg:pb-40 relative overflow-hidden bg-[#FFF5E5] border-b-[3px] border-[#071C2C]">
-      {/* Top geometric color strip echoing travel poster framing */}
-      <div aria-hidden="true" className="absolute top-0 left-0 right-0 h-5 flex pointer-events-none">
-        <div className="w-[22%] bg-[#FF5500]" />
-        <div className="w-[18%] bg-[#FFC107]" />
-        <div className="w-[34%] bg-[#09B5BD]" />
-        <div className="w-[26%] bg-[#071C2C]" />
-      </div>
-
-      {/* Geometric sun, sky blocks & animated circles */}
+    <section
+      ref={sectionRef}
+      className="pt-20 md:pt-28 pb-16 md:pb-44 lg:pb-52 relative overflow-hidden bg-[#FFF5E5]"
+    >
+      {/* Overlapping geometric background compositions connecting adjacent sections */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="hidden lg:block absolute top-0 right-0 w-72 h-72 bg-[#09B5BD] rounded-bl-[140px]" />
-        <GeoCircle
-          color="#FFC107"
-          animation="sun-rise"
-          className="hidden md:block absolute top-16 -left-16 w-48 h-48"
-        />
+        <div className="hidden lg:block absolute -top-10 right-0 w-80 h-80 bg-[#09B5BD] rounded-bl-[160px] animate-block-shift-alt" />
+        <motion.div
+          style={{ y: sunParallaxY }}
+          className="hidden md:block absolute top-14 -left-16 w-56 h-56"
+        >
+          <GeoCircle color="#FFC107" animation="sun-rise" className="w-full h-full" />
+        </motion.div>
+        {/* Overlapping translucent circle */}
+        <div className="hidden lg:block absolute top-44 left-24 w-28 h-28 rounded-full bg-[#FF3975]/35 mix-blend-multiply animate-breathe" />
         <GeoCircle
           color="#FF3975"
           animation="orbit"
-          className="hidden md:block absolute bottom-20 right-16 w-12 h-12"
+          className="hidden md:block absolute bottom-24 right-16 w-12 h-12"
           opacity={0.85}
         />
+        {/* Rotating semicircle connecting toward Services teal */}
+        <div className="hidden md:block absolute bottom-0 right-[12%] w-48 h-24 rounded-t-full bg-[#007D8C] animate-semi-rock" />
       </div>
 
-      {/* Independently animated clouds & birds */}
+      {/* Independently animated clouds & curved-path birds */}
       <DriftingCloud
         size="small"
         className="hidden md:block absolute top-14 right-10 w-28 z-0"
@@ -69,7 +77,7 @@ export function Problem() {
       />
       <DriftingCloud
         size="large"
-        className="hidden lg:block absolute bottom-0 right-[28%] w-40 z-0 opacity-90"
+        className="hidden lg:block absolute bottom-0 right-[32%] w-44 z-0 opacity-90"
         duration="29s"
         reverse
       />
@@ -88,15 +96,15 @@ export function Problem() {
       />
 
       <div className="container mx-auto px-6 max-w-6xl relative z-10">
-        <div className="max-w-3xl mx-auto text-center mb-14 md:mb-16">
+        <div className="max-w-3xl mx-auto md:mx-0 lg:ml-auto lg:mr-auto text-center mb-14 md:mb-16">
           <FadeIn>
-            <h2 className="font-display font-extrabold text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] tracking-[-0.025em] text-[#071C2C] mb-5">
+            <h2 className="font-display font-extrabold text-[clamp(2rem,3.9vw,3.3rem)] leading-[1.05] tracking-[-0.028em] text-[#071C2C] mb-5">
               Tu academia no necesita solo una página web.{' '}
               <span className="text-[#FF5500]">Necesita un sistema.</span>
             </h2>
           </FadeIn>
           <FadeIn delay={0.15}>
-            <p className="text-base md:text-lg text-[#071C2C]/80 leading-relaxed font-medium">
+            <p className="text-base md:text-lg text-[#071C2C]/85 leading-relaxed font-medium max-w-2xl mx-auto">
               Muchas academias reciben consultas por WhatsApp, formularios o redes sociales, pero pierden oportunidades porque no responden rápido, no hacen seguimiento o no tienen un proceso claro.{' '}
               <strong className="text-[#071C2C] font-bold">
                 Lingo Code conecta tu sitio web, WhatsApp, formularios y automatizaciones
@@ -121,7 +129,7 @@ export function Problem() {
                 <h3 className="font-display font-extrabold text-xl md:text-[1.35rem] leading-snug text-[#071C2C] mb-3">
                   {card.title}
                 </h3>
-                <p className="text-[#071C2C]/75 text-[15px] leading-relaxed font-medium">
+                <p className="text-[#071C2C]/80 text-[15px] leading-relaxed font-medium">
                   {card.description}
                 </p>
               </div>
@@ -130,23 +138,27 @@ export function Problem() {
         </div>
       </div>
 
-      {/* Custom New York Skyline Transparent PNG anchored cleanly on bottom left */}
-      <div
+      {/* Custom New York Skyline Transparent PNG with subtle scroll + mouse parallax */}
+      <motion.div
+        style={{ y: nyParallaxY }}
         aria-hidden="true"
-        className="mt-10 md:mt-0 md:absolute bottom-0 left-0 md:left-4 w-[280px] sm:w-[340px] lg:w-[390px] xl:w-[440px] z-10 pointer-events-none mx-auto md:mx-0"
-        style={{
-          transform: `translate3d(${x * -6}px, ${y * -3}px, 0)`,
-          transition: 'transform 250ms ease-out',
-        }}
+        className="mt-10 md:mt-0 md:absolute bottom-0 left-0 md:left-4 w-[300px] sm:w-[370px] lg:w-[440px] xl:w-[500px] z-10 pointer-events-none mx-auto md:mx-0"
       >
-        <img
-          src={POP_ASSETS.newYorkSkyline}
-          alt="Ilustración geométrica de Nueva York con la Estatua de la Libertad y rascacielos"
-          loading="lazy"
-          draggable={false}
-          className="w-full h-auto block select-none"
-        />
-      </div>
+        <div
+          style={{
+            transform: `translate3d(${x * -7}px, ${y * -3}px, 0)`,
+            transition: 'transform 250ms ease-out',
+          }}
+        >
+          <img
+            src={POP_ASSETS.newYorkSkyline}
+            alt="Ilustración geométrica de Nueva York con la Estatua de la Libertad y rascacielos"
+            loading="lazy"
+            draggable={false}
+            className="w-full h-auto block select-none"
+          />
+        </div>
+      </motion.div>
     </section>
   );
 }

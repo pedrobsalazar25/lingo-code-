@@ -14,6 +14,9 @@ export const POP_ASSETS = {
   graduationCap: '/assets/aistudio/graduation-cap_e343f6c5.png',
   certificate: '/assets/aistudio/certificate_19e6aeea.png',
   books: '/assets/aistudio/books_5121f7c4.png',
+  lingoCasual: '/assets/aistudio/lingo-casual_4c8eb84e.png',
+  lingoAutomation: '/assets/aistudio/lingo-automation_dbbfbd08.png',
+  lingoCertificates: '/assets/aistudio/lingo-certificates_054c5b4e.png',
 } as const;
 
 interface DriftingCloudProps {

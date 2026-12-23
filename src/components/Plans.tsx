@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { Check } from 'lucide-react';
 import { FadeIn } from './ui/FadeIn';
 import { Button } from './ui/Button';
@@ -9,7 +10,14 @@ import { useMouseParallax } from '../hooks/useMouseParallax';
 
 export function Plans() {
   const carouselRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const { x, y } = useMouseParallax();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const sydneyParallaxY = useTransform(scrollYProgress, [0, 1], [34, -22]);
 
   useEffect(() => {
     const scrollContainer = carouselRef.current;
@@ -96,33 +104,42 @@ export function Plans() {
 
   return (
     <section
+      ref={sectionRef}
       id="planes"
-      className="py-20 md:pt-28 md:pb-40 relative overflow-hidden bg-[#FFF5E5] border-b-[3px] border-[#071C2C]"
+      className="pt-20 md:pt-28 pb-16 md:pb-52 lg:pb-56 relative overflow-hidden bg-[#FFF5E5]"
     >
       {/* Vibrant Pop-Poster geometric color blocks framing the pricing cards */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-[14%] -left-16 w-[44%] h-[62%] bg-[#FF3975] rounded-tr-[140px] hidden md:block" />
-        <div className="absolute top-[8%] right-0 w-[30%] h-[58%] bg-[#FF3975] rounded-bl-[120px] hidden md:block" />
-        <div className="absolute bottom-0 right-0 w-[38%] h-[42%] bg-[#FFC107] hidden md:block" />
+        <div className="absolute top-[18%] -left-16 w-[44%] h-[58%] bg-[#FF3975] rounded-tr-[140px] hidden md:block animate-block-shift" />
+        <div className="absolute top-[14%] right-0 w-[30%] h-[56%] bg-[#FF3975] rounded-bl-[120px] hidden md:block animate-block-shift-alt" />
+        <div className="absolute bottom-0 right-0 w-[44%] h-[42%] bg-[#FFC107] hidden md:block" />
         <GeoCircle
           color="#09B5BD"
           animation="breathe"
           delay="1s"
-          className="hidden lg:block absolute top-14 left-[14%] w-24 h-24"
+          className="hidden lg:block absolute top-14 left-[10%] w-28 h-28"
           opacity={0.75}
         />
+        <GeoCircle
+          color="#FF5500"
+          animation="orbit"
+          className="hidden lg:block absolute top-[44%] left-[4%] w-9 h-9"
+          opacity={0.85}
+        />
+        {/* Creative bottom transition bar matching AddOn's left/right accents */}
+        <div className="hidden lg:block absolute bottom-0 left-0 w-10 h-16 bg-[#FFC107]" />
       </div>
 
-      {/* Independent cloud & bird layers */}
+      {/* Independent cloud & curved-path bird layers */}
       <DriftingCloud
         size="small"
-        className="hidden md:block absolute top-[16%] left-8 w-28 z-0"
+        className="hidden md:block absolute top-[18%] left-8 w-28 z-0"
         duration="24s"
         delay="1.5s"
       />
       <DriftingCloud
         size="large"
-        className="hidden lg:block absolute bottom-0 left-[26%] w-40 z-0 opacity-90"
+        className="hidden lg:block absolute bottom-0 left-[28%] w-44 z-0 opacity-90"
         duration="30s"
       />
       <FlyingBird
@@ -140,19 +157,20 @@ export function Plans() {
       />
 
       {/* Left skyline accent */}
-      <div aria-hidden="true" className="hidden lg:block absolute bottom-0 left-0 w-52 z-0">
+      <div aria-hidden="true" className="hidden lg:block absolute bottom-0 left-0 w-56 z-0">
         <CitySkylineCluster className="w-full h-auto" palette={['#071C2C', '#FF5500', '#09B5BD', '#FFC107', '#007D8C']} />
       </div>
 
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-14 md:mb-16">
+        {/* Crisp high-contrast warm cream framing over the colorful poster backdrop */}
+        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-14 bg-[#FFF5E5]/95 rounded-3xl px-6 py-6 md:px-10 md:py-7">
           <FadeIn>
-            <h2 className="font-display font-extrabold text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.08] tracking-[-0.025em] text-[#071C2C] mb-4">
+            <h2 className="font-display font-extrabold text-[clamp(2.1rem,3.9vw,3.3rem)] leading-[1.06] tracking-[-0.028em] text-[#071C2C] mb-3.5">
               Planes según la etapa de tu academia
             </h2>
           </FadeIn>
           <FadeIn delay={0.15}>
-            <p className="text-[#071C2C]/80 text-base md:text-lg leading-relaxed font-medium">
+            <p className="text-[#071C2C]/85 text-base md:text-lg leading-relaxed font-medium">
               Planes personalizados según las necesidades de tu academia. Sin importar tu tamaño, tenemos una solución para ayudarte a crecer.
             </p>
           </FadeIn>
@@ -191,7 +209,7 @@ export function Plans() {
                     {plan.name}
                   </h3>
 
-                  <p className="text-[#071C2C]/75 text-sm leading-relaxed mb-6 pb-6 border-b-[2px] border-[#071C2C]/15 min-h-[76px] font-medium">
+                  <p className="text-[#071C2C]/80 text-sm leading-relaxed mb-6 pb-6 border-b-[2px] border-[#071C2C]/15 min-h-[76px] font-medium">
                     {plan.target}
                   </p>
 
@@ -225,23 +243,27 @@ export function Plans() {
         </div>
       </div>
 
-      {/* Custom Sydney Opera House Skyline Transparent PNG anchored on bottom right */}
-      <div
+      {/* Larger, More Prominent Sydney Opera House Skyline PNG with scroll + mouse parallax */}
+      <motion.div
+        style={{ y: sydneyParallaxY }}
         aria-hidden="true"
-        className="mt-4 md:mt-0 md:absolute bottom-0 right-0 md:right-2 w-[300px] sm:w-[360px] lg:w-[400px] z-10 pointer-events-none mx-auto md:mx-0"
-        style={{
-          transform: `translate3d(${x * -6}px, ${y * -3}px, 0)`,
-          transition: 'transform 260ms ease-out',
-        }}
+        className="mt-6 md:mt-0 md:absolute bottom-0 right-0 w-[330px] sm:w-[440px] lg:w-[540px] xl:w-[600px] z-10 pointer-events-none mx-auto md:mx-0"
       >
-        <img
-          src={POP_ASSETS.sydneySkyline}
-          alt="Ilustración geométrica de Sídney con la Ópera y el puente de la bahía"
-          loading="lazy"
-          draggable={false}
-          className="w-full h-auto block select-none"
-        />
-      </div>
+        <div
+          style={{
+            transform: `translate3d(${x * -7}px, ${y * -3}px, 0)`,
+            transition: 'transform 260ms ease-out',
+          }}
+        >
+          <img
+            src={POP_ASSETS.sydneySkyline}
+            alt="Ilustración geométrica de Sídney con la Ópera y el puente de la bahía"
+            loading="lazy"
+            draggable={false}
+            className="w-full h-auto block select-none"
+          />
+        </div>
+      </motion.div>
     </section>
   );
 }

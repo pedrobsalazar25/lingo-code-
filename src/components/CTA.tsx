@@ -7,23 +7,24 @@ import { DriftingCloud, FlyingBird, FloatingEduAsset } from './illustrations/Pop
 
 export function CTA() {
   return (
-    <section className="py-20 md:py-28 bg-[#FF5500] relative overflow-hidden border-b-[3px] border-[#071C2C]">
-      {/* Bold geometric poster blocks */}
+    <section className="py-20 md:py-28 bg-[#FF5500] relative overflow-hidden">
+      {/* Bold geometric poster blocks & overlapping translucent circles */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="hidden md:block absolute top-0 right-0 w-[26%] h-full bg-[#FF3975]" />
-        <div className="hidden md:block absolute top-0 left-0 w-[18%] h-[46%] bg-[#FFC107]" />
+        <div className="hidden md:block absolute top-0 right-0 w-[26%] h-full bg-[#FF3975] animate-block-shift-alt" />
+        <div className="hidden md:block absolute top-0 left-0 w-[18%] h-[46%] bg-[#FFC107] animate-block-shift" />
         <GeoCircle
           color="#FFC107"
           animation="breathe"
-          className="absolute -bottom-24 left-[28%] w-56 h-56"
-          opacity={0.35}
+          className="absolute -bottom-24 left-[28%] w-60 h-60"
+          opacity={0.4}
         />
         <GeoCircle
           color="#FFF5E5"
           animation="orbit"
-          className="hidden lg:block absolute top-14 right-[28%] w-10 h-10"
-          opacity={0.75}
+          className="hidden lg:block absolute top-14 right-[28%] w-11 h-11"
+          opacity={0.8}
         />
+        <div className="hidden md:block absolute -bottom-10 right-[36%] w-44 h-20 rounded-t-full bg-[#FFF5E5]" />
       </div>
 
       {/* Independent clouds, bird & custom educational PNGs */}
@@ -62,7 +63,7 @@ export function CTA() {
 
       <div className="container mx-auto px-6 max-w-4xl relative z-10 text-center">
         <FadeIn>
-          <h2 className="font-display font-extrabold text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.06] tracking-[-0.025em] text-white mb-6 drop-shadow-[3px_3px_0_#071C2C]">
+          <h2 className="font-display font-extrabold text-[clamp(2.15rem,4.6vw,3.6rem)] leading-[1.04] tracking-[-0.028em] text-white mb-6 drop-shadow-[3px_3px_0_#071C2C]">
             ¿Quieres convertir tu academia en un sistema de inscripción?
           </h2>
         </FadeIn>

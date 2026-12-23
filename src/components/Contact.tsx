@@ -32,9 +32,10 @@ export function Contact() {
           className="hidden md:block absolute -right-24 bottom-0 w-72 h-72"
           opacity={0.85}
         />
+        <div className="hidden lg:block absolute top-14 left-[28%] w-24 h-24 rounded-full bg-[#FF3975]/20 mix-blend-multiply animate-breathe" />
       </div>
 
-      {/* Independently drifting custom PNG clouds & flying birds */}
+      {/* Independently drifting custom PNG clouds & curved-path flying birds */}
       <DriftingCloud
         size="small"
         className="hidden lg:block absolute top-14 left-16 w-28 z-0"
@@ -48,7 +49,7 @@ export function Contact() {
       />
       <DriftingCloud
         size="large"
-        className="hidden md:block absolute bottom-0 left-[22%] w-36 z-0 opacity-90"
+        className="hidden md:block absolute bottom-0 left-[22%] w-40 z-0 opacity-90"
         duration="31s"
       />
       <FlyingBird
@@ -66,19 +67,19 @@ export function Contact() {
       />
 
       {/* Left & Right city skylines framing the contact cards */}
-      <div aria-hidden="true" className="hidden lg:block absolute bottom-0 left-0 w-52 z-0">
+      <div aria-hidden="true" className="hidden lg:block absolute bottom-0 left-0 w-56 z-0">
         <CitySkylineCluster palette={['#071C2C', '#09B5BD', '#FF5500', '#FFC107', '#071C2C']} />
       </div>
-      <div aria-hidden="true" className="hidden lg:block absolute bottom-0 right-0 w-52 z-0">
+      <div aria-hidden="true" className="hidden lg:block absolute bottom-0 right-0 w-56 z-0">
         <CitySkylineCluster flip palette={['#071C2C', '#FF3975', '#FF5500', '#09B5BD', '#071C2C']} />
       </div>
 
       <div className="container mx-auto px-6 max-w-4xl text-center relative z-10 pb-8 md:pb-4">
         <FadeIn>
-          <h2 className="font-display font-extrabold text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.08] tracking-[-0.025em] text-[#071C2C] mb-4">
+          <h2 className="font-display font-extrabold text-[clamp(2.15rem,3.9vw,3.3rem)] leading-[1.06] tracking-[-0.028em] text-[#071C2C] mb-4">
             Hablemos
           </h2>
-          <p className="text-base md:text-lg text-[#071C2C]/80 mb-12 max-w-xl mx-auto font-medium">
+          <p className="text-base md:text-lg text-[#071C2C]/85 mb-12 max-w-xl mx-auto font-medium">
             Estamos listos para ayudarte a digitalizar y automatizar tu academia. Escríbenos por WhatsApp para una respuesta rápida.
           </p>
         </FadeIn>
@@ -98,7 +99,7 @@ export function Contact() {
                 <h3 className="font-display font-extrabold text-xl text-[#071C2C] mb-1">
                   WhatsApp Principal
                 </h3>
-                <p className="text-[#071C2C]/70 text-sm font-medium">Respuesta rápida</p>
+                <p className="text-[#071C2C]/75 text-sm font-medium">Respuesta rápida</p>
                 <p className="text-2xl font-display font-extrabold text-[#FF5500] mt-2 tabular-nums">
                   +34 604 065 849
                 </p>
@@ -118,7 +119,7 @@ export function Contact() {
                 <h3 className="font-display font-extrabold text-xl text-[#071C2C] mb-1">
                   Llamadas
                 </h3>
-                <p className="text-[#071C2C]/70 text-sm font-medium">Soporte y consultas</p>
+                <p className="text-[#071C2C]/75 text-sm font-medium">Soporte y consultas</p>
                 <p className="text-2xl font-display font-extrabold text-[#FF5500] mt-2 tabular-nums">
                   +58 424 968 6441
                 </p>

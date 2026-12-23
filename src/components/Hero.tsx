@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import { FadeIn } from './ui/FadeIn';
 import { Button } from './ui/Button';
@@ -10,70 +10,144 @@ import { useMouseParallax } from '../hooks/useMouseParallax';
 
 export function Hero() {
   const { x, y } = useMouseParallax();
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const sunParallaxY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const skylineParallaxY = useTransform(scrollYProgress, [0, 1], [0, 42]);
+  const dashboardParallaxY = useTransform(scrollYProgress, [0, 1], [0, -28]);
 
   return (
     <section
+      ref={heroRef}
       id="inicio"
-      className="relative pt-24 md:pt-28 pb-12 md:pb-16 lg:pt-32 lg:pb-14 overflow-hidden bg-[#FFF5E5] border-b-[3px] border-[#071C2C]"
+      className="relative pt-24 md:pt-28 lg:pt-32 min-h-[700px] lg:min-h-[780px] flex flex-col justify-between overflow-hidden bg-[#FFF5E5]"
     >
-      {/* Layer 1: Independent Geometric Color Blocks, Sun & Circles */}
+      {/* Layer 1: Open Continuous Poster Background Geometry */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Right-side open sky color block */}
         <motion.div
-          initial={{ x: 60, opacity: 0 }}
+          initial={{ x: 80, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           className="hidden lg:block absolute top-0 right-0 w-[56%] h-full bg-[#A8D8CC]"
         />
         <motion.div
-          initial={{ y: 40, opacity: 0 }}
+          initial={{ y: -40, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="hidden lg:block absolute top-0 right-0 w-[18%] h-[62%] bg-[#09B5BD]"
+          transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="hidden lg:block absolute top-0 right-0 w-[18%] h-[58%] bg-[#09B5BD] animate-block-shift-alt"
         />
-        <div
-          style={{
-            transform: `translate3d(${x * 16}px, ${y * 12}px, 0)`,
-            transition: 'transform 280ms ease-out',
-          }}
+        <div className="hidden lg:block absolute top-[26%] right-[4%] w-[16%] h-[38%] bg-[#FF3975] animate-block-shift" />
+
+        {/* Subtle warm-cream left-side geometric accent */}
+        <div className="hidden md:block absolute -top-24 -left-24 w-64 h-64 rounded-full bg-[#FFC107]/45 animate-breathe" />
+
+        {/* Giant Golden Sun behind the London Skyline with Scroll + Mouse Parallax */}
+        <motion.div
+          style={{ y: sunParallaxY }}
+          className="hidden sm:block absolute top-[12%] right-[12%] lg:top-[8%] lg:right-[14%] w-[340px] md:w-[430px] lg:w-[540px] xl:w-[600px] aspect-square z-0"
         >
-          <GeoCircle
-            color="#FFC107"
-            animation="breathe"
-            className="hidden md:block absolute -top-20 -left-20 w-44 h-44"
-            opacity={0.45}
-          />
-          <GeoCircle
-            color="#FF3975"
-            animation="float"
-            delay="1.2s"
-            className="hidden md:block absolute bottom-10 left-[41%] w-16 h-16"
-            opacity={0.85}
-          />
-        </div>
-        <div className="absolute bottom-0 left-0 w-36 h-5 bg-[#FF5500] border-t-[2.5px] border-r-[2.5px] border-[#071C2C]" />
-        <div className="absolute bottom-0 left-36 w-20 h-5 bg-[#FFC107] border-t-[2.5px] border-r-[2.5px] border-[#071C2C]" />
+          <div
+            className="w-full h-full"
+            style={{
+              transform: `translate3d(${x * 16}px, ${y * 12}px, 0)`,
+              transition: 'transform 280ms ease-out',
+            }}
+          >
+            <GeoCircle color="#FFC107" animation="sun-rise" className="w-full h-full" />
+          </div>
+        </motion.div>
+
+        {/* Overlapping translucent circle creating rich emerald intersection with yellow sun */}
+        <div
+          className="hidden md:block absolute top-[26%] right-[36%] lg:right-[39%] w-44 lg:w-56 aspect-square rounded-full bg-[#09B5BD]/55 mix-blend-multiply animate-breathe z-0"
+          style={{
+            animationDelay: '1.8s',
+            transform: `translate3d(${x * 12}px, ${y * 10}px, 0)`,
+            transition: 'transform 300ms ease-out',
+          }}
+        />
+        {/* Rotating semicircle accent */}
+        <div className="hidden lg:block absolute top-[16%] right-[2%] w-40 h-20 rounded-t-full bg-[#FFC107]/90 animate-semi-rock z-0" />
+        {/* Orbiting small pop circle */}
+        <GeoCircle
+          color="#FF3975"
+          animation="orbit"
+          className="hidden md:block absolute bottom-32 left-[40%] w-12 h-12 z-0"
+          opacity={0.9}
+        />
+        <GeoCircle
+          color="#FF5500"
+          animation="orbit-reverse"
+          delay="1.2s"
+          className="hidden lg:block absolute top-[14%] left-[44%] w-7 h-7 z-0"
+        />
       </div>
 
-      <div className="container mx-auto px-6 max-w-7xl relative z-10">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left: Bold Pop-Poster Headline & CTAs */}
+      {/* Layer 2: Drifting Clouds & Curved-Path Birds across the full open sky */}
+      <DriftingCloud
+        size="small"
+        className="hidden sm:block absolute top-[15%] right-[16%] w-28 lg:w-32 z-10"
+        duration="22s"
+      />
+      <DriftingCloud
+        size="small"
+        reverse
+        className="hidden lg:block absolute top-[28%] left-[42%] w-24 z-10 opacity-95"
+        duration="29s"
+        delay="2s"
+      />
+      <DriftingCloud
+        size="large"
+        className="hidden md:block absolute bottom-[12%] right-[4%] w-44 lg:w-52 z-0 opacity-90"
+        duration="27s"
+      />
+      <FlyingBird
+        color="orange"
+        direction="ltr"
+        duration="20s"
+        className="absolute top-[16%] left-[8%] w-10 lg:w-12 z-10"
+      />
+      <FlyingBird
+        color="pink"
+        direction="rtl"
+        duration="24s"
+        delay="5s"
+        className="hidden sm:block absolute top-[26%] right-[6%] w-10 lg:w-12 z-10"
+      />
+      <FlyingBird
+        color="teal"
+        direction="ltr"
+        duration="26s"
+        delay="11s"
+        className="hidden lg:block absolute top-[11%] left-[20%] w-9 z-10"
+      />
+
+      {/* Layer 3: Foreground Copy & Floating Dashboard */}
+      <div className="container mx-auto px-6 max-w-7xl relative z-20 pt-2 pb-12 sm:pb-24 lg:pb-28">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+          {/* Left: High-Impact Headline & CTAs */}
           <div className="lg:col-span-5 max-w-2xl">
             <FadeIn immediate delay={0.05} direction="down">
               <p className="font-display font-bold text-sm text-[#007D8C] mb-4 flex items-center gap-2">
                 <span>Especialistas en academias</span>
                 <span aria-hidden="true">·</span>
-                <span className="text-[#071C2C]/70">Web, CRM y automatización</span>
+                <span className="text-[#071C2C]/80">Web, CRM y automatización</span>
               </p>
             </FadeIn>
 
             <FadeIn immediate delay={0.12}>
-              <h1 className="font-display font-extrabold text-[clamp(2.2rem,4.4vw,3.85rem)] leading-[1.03] tracking-[-0.03em] text-[#071C2C] mb-6">
+              <h1 className="font-display font-extrabold text-[clamp(2.35rem,4.6vw,4.15rem)] leading-[1.02] tracking-[-0.032em] text-[#071C2C] mb-6">
                 Convierte tu sitio web en un{' '}
                 <span className="text-[#FF5500] relative inline-block">
                   sistema de inscripción
                   <span
                     aria-hidden="true"
-                    className="block h-[5px] bg-[#FFC107] rounded-full mt-1"
+                    className="block h-[6px] bg-[#FFC107] rounded-full mt-1"
                   />
                 </span>{' '}
                 para tu academia
@@ -81,7 +155,7 @@ export function Hero() {
             </FadeIn>
 
             <FadeIn immediate delay={0.22}>
-              <p className="text-base md:text-lg text-[#071C2C]/80 mb-8 leading-relaxed max-w-xl font-medium">
+              <p className="text-base md:text-lg text-[#071C2C]/85 mb-8 leading-relaxed max-w-xl font-medium">
                 Ayudamos a academias a convertir visitantes del sitio web y consultas por WhatsApp en alumnos inscritos usando páginas web, CRM, formularios, chat y automatización.
               </p>
             </FadeIn>
@@ -112,141 +186,71 @@ export function Hero() {
             </FadeIn>
           </div>
 
-          {/* Right: Multi-Layered Animated London Scene using Custom Transparent PNG Assets */}
-          <div className="lg:col-span-7 relative">
-            <FadeIn immediate delay={0.2} direction="left" className="relative">
-              <div className="relative rounded-2xl lg:rounded-3xl border-[3px] border-[#071C2C] shadow-[10px_10px_0_#071C2C] lg:shadow-[12px_12px_0_#071C2C] overflow-hidden bg-[#A8D8CC] aspect-[16/11] sm:aspect-[16/11.5]">
-                {/* Layer 2: Geometric Poster Backdrop Shapes & Rising Sun */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    transform: `translate3d(${x * 10}px, ${y * 7}px, 0)`,
-                    transition: 'transform 260ms ease-out',
-                  }}
-                >
-                  <div className="absolute top-0 right-0 w-[30%] h-[60%] bg-[#09B5BD]" />
-                  <div className="absolute top-[22%] right-0 w-[20%] h-[42%] bg-[#FF3975]" />
-                  <div className="absolute top-[10%] left-[4%] w-[24%] h-[46%] bg-[#FFC107]/30" />
-                  <GeoCircle
-                    color="#FFC107"
-                    animation="sun-rise"
-                    className="absolute top-[10%] left-[27%] w-[44%] aspect-square"
-                  />
-                  <GeoCircle
-                    color="#09B5BD"
-                    animation="breathe"
-                    delay="1.4s"
-                    opacity={0.55}
-                    className="absolute top-[24%] left-[12%] w-[22%] aspect-square"
-                  />
-                  <GeoCircle
-                    color="#FF3975"
-                    animation="orbit"
-                    className="absolute top-[14%] right-[22%] w-5 h-5"
-                  />
-                </div>
+          {/* Right: Open Floating Dashboard Directly Over the London Cityscape (No outer box!) */}
+          <div className="lg:col-span-7 relative flex flex-col items-center lg:items-start lg:pl-6 xl:pl-10 lg:-mt-16">
+            <motion.div
+              style={{ y: dashboardParallaxY }}
+              className="relative z-30 w-full max-w-[350px] sm:max-w-[380px]"
+            >
+              <FadeIn immediate delay={0.22} direction="left">
+                <HeroDashboard parallaxX={x} parallaxY={y} />
+              </FadeIn>
+            </motion.div>
 
-                {/* Layer 3: Independently Drifting Clouds */}
-                <DriftingCloud
-                  size="small"
-                  className="absolute top-[12%] left-[54%] w-24 sm:w-28 z-10"
-                  duration="22s"
-                />
-                <DriftingCloud
-                  size="small"
-                  reverse
-                  className="absolute top-[24%] left-[8%] w-20 sm:w-24 z-10 opacity-95"
-                  duration="27s"
-                  delay="2s"
-                />
-                <DriftingCloud
-                  size="large"
-                  className="absolute bottom-[30%] -right-4 w-36 sm:w-44 z-10 opacity-90"
-                  duration="26s"
-                />
-
-                {/* Layer 4: Independently Flying Transparent PNG Birds */}
-                <FlyingBird
-                  color="orange"
-                  direction="ltr"
-                  duration="19s"
-                  className="absolute top-[16%] left-0 w-10 sm:w-12 z-10"
-                />
-                <FlyingBird
-                  color="pink"
-                  direction="rtl"
-                  duration="23s"
-                  delay="5s"
-                  className="absolute top-[29%] right-0 w-9 sm:w-11 z-10"
-                />
-                <FlyingBird
-                  color="teal"
-                  direction="ltr"
-                  duration="25s"
-                  delay="10s"
-                  className="absolute top-[11%] left-0 w-8 sm:w-10 z-10"
-                />
-
-                {/* Layer 5: Floating Graduation Cap Decorative Asset */}
-                <FloatingEduAsset
-                  asset="graduationCap"
-                  alt=""
-                  className="hidden sm:block absolute top-3 right-3 w-14 lg:w-16 z-20 pointer-events-none"
-                  duration="7.5s"
-                />
-
-                {/* Layer 6: London Skyline Transparent PNG (Opposite Subtle Parallax) */}
-                <div
-                  className="absolute inset-x-0 bottom-0 z-10 pointer-events-none"
-                  style={{
-                    transform: `translate3d(${x * -7}px, ${y * -3}px, 0)`,
-                    transition: 'transform 240ms ease-out',
-                  }}
-                >
-                  <img
-                    src={POP_ASSETS.londonSkyline}
-                    alt="Ilustración geométrica de Londres con el Big Ben, Parlamento y puente"
-                    className="w-full h-auto block select-none"
-                    draggable={false}
-                  />
-                </div>
-
-                {/* Layer 7: Bottom Road / River Base Trim */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-3 bg-[#071C2C] z-20"
-                />
-
-                {/* Layer 8: Independently Animated London Bus PNG Traveling Horizontally */}
-                <div className="absolute inset-x-0 bottom-[2.2%] z-20 overflow-hidden pointer-events-none">
-                  <div className="w-[27%] sm:w-[25%] min-w-[110px] max-w-[165px] animate-bus-hero-cruise">
-                    <img
-                      src={POP_ASSETS.londonBus}
-                      alt="Autobús rojo de Londres recorriendo la escena"
-                      className="w-full h-auto block select-none drop-shadow-[3px_3px_0_rgba(7,28,44,0.3)]"
-                      style={{
-                        // Cleanly hide the tiny stray yellow sliver on the top-left curved edge
-                        clipPath: 'polygon(14% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 18%, 14% 10%)',
-                      }}
-                      draggable={false}
-                    />
-                  </div>
-                </div>
-
-                {/* Layer 9: Floating Interactive Registration Dashboard */}
-                <div className="hidden sm:block absolute top-[12%] left-[4%] lg:top-[14%] lg:left-[4%] w-[52%] max-w-[330px] z-30">
-                  <HeroDashboard parallaxX={x} parallaxY={y} />
-                </div>
-              </div>
-
-              {/* Mobile Stacked Dashboard below Skyline */}
-              <div className="sm:hidden mt-6">
-                <HeroDashboard />
-              </div>
-            </FadeIn>
+            {/* Floating graduation cap accent */}
+            <FloatingEduAsset
+              asset="graduationCap"
+              alt=""
+              className="hidden sm:block absolute -top-10 right-4 lg:right-2 xl:right-8 w-16 lg:w-20 z-20 pointer-events-none"
+              duration="7.5s"
+            />
           </div>
         </div>
+      </div>
+
+      {/* Layer 4: Enlarged Open London Skyline PNG integrated straight into the bottom edge */}
+      <motion.div
+        style={{ y: skylineParallaxY }}
+        className="relative sm:absolute sm:inset-x-auto sm:right-0 lg:right-[-2%] bottom-3 z-10 pointer-events-none w-full sm:w-[74%] lg:w-[60%] xl:w-[58%] max-w-[920px] -mt-6 sm:mt-0"
+      >
+        <div
+          style={{
+            transform: `translate3d(${x * -8}px, ${y * -3}px, 0)`,
+            transition: 'transform 260ms ease-out',
+          }}
+        >
+          {/* Mobile Golden Sun tucked directly behind London */}
+          <div className="sm:hidden absolute bottom-[18%] left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-[#FFC107] -z-10 animate-sun-rise" />
+          <img
+            src={POP_ASSETS.londonSkyline}
+            alt="Ilustración geométrica de Londres con el Big Ben, Parlamento y puente"
+            className="w-full h-auto block select-none"
+            draggable={false}
+          />
+        </div>
+      </motion.div>
+
+      {/* Layer 5: Independently Animated London Bus cruising across the ENTIRE bottom road */}
+      <div className="absolute inset-x-0 bottom-3 z-20 overflow-hidden pointer-events-none">
+        <div className="w-[140px] sm:w-[175px] lg:w-[205px] animate-bus-hero-cruise">
+          <img
+            src={POP_ASSETS.londonBus}
+            alt="Autobús rojo de Londres recorriendo la escena"
+            className="w-full h-auto block select-none drop-shadow-[4px_4px_0_rgba(7,28,44,0.28)]"
+            style={{
+              clipPath: 'polygon(14% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 18%, 14% 10%)',
+            }}
+            draggable={false}
+          />
+        </div>
+      </div>
+
+      {/* Layer 6: Creative Stepped Bauhaus Transition Band flowing into Problem section */}
+      <div aria-hidden="true" className="relative z-30 h-4 w-full flex">
+        <div className="w-[22%] bg-[#FF5500]" />
+        <div className="w-[18%] bg-[#FFC107]" />
+        <div className="w-[34%] bg-[#09B5BD]" />
+        <div className="w-[26%] bg-[#071C2C]" />
       </div>
     </section>
   );
