@@ -30,15 +30,15 @@ export function Hero() {
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Right-side open sky color block */}
         <motion.div
-          initial={{ x: 80, opacity: 0 }}
+          initial={{ x: 40, opacity: 1 }}
           animate={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="hidden lg:block absolute top-0 right-0 w-[56%] h-full bg-[#A8D8CC]"
         />
         <motion.div
-          initial={{ y: -40, opacity: 0 }}
+          initial={{ y: -24, opacity: 1 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           className="hidden lg:block absolute top-0 right-0 w-[18%] h-[58%] bg-[#09B5BD] animate-block-shift-alt"
         />
         <div className="hidden lg:block absolute top-[26%] right-[4%] w-[16%] h-[38%] bg-[#FF3975] animate-block-shift" />

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Check } from 'lucide-react';
 import { FadeIn } from './ui/FadeIn';
 import { GrowthChartCity } from './illustrations/GrowthChartCity';
@@ -7,15 +7,21 @@ import { DriftingCloud, FlyingBird } from './illustrations/PopAssets';
 import { BrandCharacter } from './illustrations/BrandCharacter';
 
 export function Benefits() {
+  const [activeBenefit, setActiveBenefit] = useState<string | null>(null);
+  const DEFAULT_SPEECH = 'Menos tareas. Más tiempo para enseñar.';
+
   const benefits = [
-    'Más interesados organizados',
-    'Respuesta más rápida',
-    'Menos leads perdidos',
-    'Mejor seguimiento',
-    'Más clases de prueba agendadas',
-    'Más alumnos inscritos',
-    'Mejor experiencia para el estudiante',
+    { label: 'Más interesados organizados', message: 'Organiza tus procesos y ahorra tiempo.' },
+    { label: 'Respuesta más rápida', message: 'Automatiza tus consultas por WhatsApp.' },
+    { label: 'Menos leads perdidos', message: 'Organiza tus procesos y ahorra tiempo.' },
+    { label: 'Mejor seguimiento', message: 'Automatiza tus consultas por WhatsApp.' },
+    { label: 'Más clases de prueba agendadas', message: 'Automatiza tus consultas por WhatsApp.' },
+    { label: 'Más alumnos inscritos', message: 'Haz crecer tu academia con orden.' },
+    { label: 'Mejor experiencia para el estudiante', message: 'Haz crecer tu academia con orden.' },
   ];
+
+  const speechText =
+    benefits.find((b) => b.label === activeBenefit)?.message ?? DEFAULT_SPEECH;
 
   return (
     <section className="py-20 md:py-28 relative overflow-hidden bg-[#FFF5E5]">
@@ -68,43 +74,57 @@ export function Benefits() {
             </FadeIn>
           </div>
 
-          <div className="lg:col-span-6">
+          <div
+            className="lg:col-span-6"
+            onMouseLeave={() => setActiveBenefit(null)}
+          >
             <div className="grid sm:grid-cols-2 gap-3.5">
-              {benefits.map((benefit, index) => (
-                <FadeIn key={benefit} delay={0.12 + index * 0.04} direction="up">
-                  <div className="flex items-center gap-3 p-3 rounded-xl bg-white border-[2.5px] border-[#071C2C] shadow-[4px_4px_0_#071C2C] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#FFC107] transition-all duration-200">
-                    <span className="w-6 h-6 rounded-md bg-[#FF5500] border-2 border-[#071C2C] flex items-center justify-center shrink-0 text-white">
-                      <Check size={14} strokeWidth={3.5} />
-                    </span>
-                    <span className="font-display font-bold text-sm text-[#071C2C] leading-snug">
-                      {benefit}
-                    </span>
-                  </div>
-                </FadeIn>
-              ))}
+              {benefits.map((benefit, index) => {
+                const isActive = activeBenefit === benefit.label;
+                return (
+                  <FadeIn key={benefit.label} delay={0.12 + index * 0.04} direction="up">
+                    <button
+                      type="button"
+                      onMouseEnter={() => setActiveBenefit(benefit.label)}
+                      onFocus={() => setActiveBenefit(benefit.label)}
+                      onClick={() => setActiveBenefit(benefit.label)}
+                      className={`w-full text-left flex items-center gap-3 p-3 rounded-xl bg-white border-[2.5px] border-[#071C2C] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#09B5BD] ${
+                        isActive
+                          ? '-translate-y-0.5 shadow-[6px_6px_0_#09B5BD]'
+                          : 'shadow-[4px_4px_0_#071C2C] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#09B5BD]'
+                      }`}
+                    >
+                      <span className="w-6 h-6 rounded-md bg-[#FF5500] border-2 border-[#071C2C] flex items-center justify-center shrink-0 text-white">
+                        <Check size={14} strokeWidth={3.5} />
+                      </span>
+                      <span className="font-display font-bold text-sm text-[#071C2C] leading-snug">
+                        {benefit.label}
+                      </span>
+                    </button>
+                  </FadeIn>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        {/* Bottom storytelling row: automation specialist connected to the animated growth chart */}
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-6 items-end">
-          <div className="lg:col-span-5 xl:col-span-4 flex justify-center lg:justify-start">
+        {/* Bottom storytelling row: automation specialist at ~90-100% of growth chart height */}
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-4 items-end">
+          <div className="lg:col-span-4 flex justify-center lg:justify-center">
             <BrandCharacter
               variant="automation"
-              speechText="Menos tareas. Más tiempo para enseñar."
+              speechText={speechText}
               speechPosition="top-right"
               ambientDuration="7.4s"
               ambientDelay="0.7s"
               parallaxStrength={6}
-              className="w-[245px] sm:w-[280px] lg:w-full max-w-[340px] pt-7"
+              heightClassName="h-[400px] sm:h-[445px] lg:h-[450px] xl:h-[485px]"
             />
           </div>
 
-          <div className="lg:col-span-7 xl:col-span-8">
-            <FadeIn delay={0.22} direction="left">
-              <div className="lg:pl-2">
-                <GrowthChartCity />
-              </div>
+          <div className="lg:col-span-8 lg:pb-2">
+            <FadeIn delay={0.18} direction="left">
+              <GrowthChartCity />
             </FadeIn>
           </div>
         </div>

@@ -178,7 +178,7 @@ export function Plans() {
 
         <div
           ref={carouselRef}
-          className="flex lg:grid lg:grid-cols-3 gap-6 lg:gap-8 items-stretch overflow-x-auto snap-x snap-mandatory pt-6 pb-10 -mx-6 px-6 lg:mx-0 lg:px-0 lg:pb-12 hide-scrollbar"
+          className="flex lg:grid lg:grid-cols-3 gap-6 lg:gap-8 items-stretch overflow-x-auto lg:overflow-visible snap-x snap-mandatory pt-8 pb-12 -mx-6 px-6 lg:mx-0 lg:px-0 lg:pb-14 hide-scrollbar"
         >
           {plans.map((plan, index) => (
             <FadeIn

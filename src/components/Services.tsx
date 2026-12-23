@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import {
   MonitorSmartphone,
@@ -32,22 +32,29 @@ export function Services() {
 
   const accentColors = ['#09B5BD', '#FFC107', '#FF3975', '#FF5500', '#A8D8CC'];
 
+  const [activeService, setActiveService] = useState<string | null>(null);
+
+  const DEFAULT_SPEECH = 'Tu academia, conectada.';
+
   const services = [
-    { name: 'Diseño web & Landing pages', icon: <MonitorSmartphone size={22} strokeWidth={2.4} /> },
-    { name: 'Páginas de cursos', icon: <LayoutTemplate size={22} strokeWidth={2.4} /> },
-    { name: 'Formularios de contacto', icon: <FormInput size={22} strokeWidth={2.4} /> },
-    { name: 'Botón flotante de WhatsApp', icon: <MessageCircle size={22} strokeWidth={2.4} /> },
-    { name: 'Chat en vivo', icon: <MessageSquareShare size={22} strokeWidth={2.4} /> },
-    { name: 'Configuración de GHL CRM', icon: <Settings2 size={22} strokeWidth={2.4} /> },
-    { name: 'Pipelines de leads', icon: <Users size={22} strokeWidth={2.4} /> },
-    { name: 'Email/SMS follow-up', icon: <MailWarning size={22} strokeWidth={2.4} /> },
-    { name: 'Automatización de WhatsApp', icon: <BotMessageSquare size={22} strokeWidth={2.4} /> },
-    { name: 'Calendario de reservas', icon: <CalendarDays size={22} strokeWidth={2.4} /> },
-    { name: 'Recordatorios de clases de prueba', icon: <Clock size={22} strokeWidth={2.4} /> },
-    { name: 'AI chatbot', icon: <Sparkles size={22} strokeWidth={2.4} /> },
-    { name: 'Solicitud de reseñas de Google', icon: <Star size={22} strokeWidth={2.4} /> },
-    { name: 'Soporte mensual y optimización', icon: <Headset size={22} strokeWidth={2.4} /> },
+    { name: 'Diseño web & Landing pages', icon: <MonitorSmartphone size={22} strokeWidth={2.4} />, message: 'Todo comienza con una buena presencia digital.' },
+    { name: 'Páginas de cursos', icon: <LayoutTemplate size={22} strokeWidth={2.4} />, message: 'Todo comienza con una buena presencia digital.' },
+    { name: 'Formularios de contacto', icon: <FormInput size={22} strokeWidth={2.4} />, message: 'Convierte visitas en nuevas oportunidades.' },
+    { name: 'Botón flotante de WhatsApp', icon: <MessageCircle size={22} strokeWidth={2.4} />, message: 'Conecta tu sitio web con tus futuros alumnos.' },
+    { name: 'Chat en vivo', icon: <MessageSquareShare size={22} strokeWidth={2.4} />, message: 'Conecta tu sitio web con tus futuros alumnos.' },
+    { name: 'Configuración de GHL CRM', icon: <Settings2 size={22} strokeWidth={2.4} />, message: 'Convierte visitas en nuevas oportunidades.' },
+    { name: 'Pipelines de leads', icon: <Users size={22} strokeWidth={2.4} />, message: 'Convierte visitas en nuevas oportunidades.' },
+    { name: 'Email/SMS follow-up', icon: <MailWarning size={22} strokeWidth={2.4} />, message: 'Conecta tu sitio web con tus futuros alumnos.' },
+    { name: 'Automatización de WhatsApp', icon: <BotMessageSquare size={22} strokeWidth={2.4} />, message: 'Conecta tu sitio web con tus futuros alumnos.' },
+    { name: 'Calendario de reservas', icon: <CalendarDays size={22} strokeWidth={2.4} />, message: 'Todo comienza con una buena presencia digital.' },
+    { name: 'Recordatorios de clases de prueba', icon: <Clock size={22} strokeWidth={2.4} />, message: 'Conecta tu sitio web con tus futuros alumnos.' },
+    { name: 'AI chatbot', icon: <Sparkles size={22} strokeWidth={2.4} />, message: 'Conecta tu sitio web con tus futuros alumnos.' },
+    { name: 'Solicitud de reseñas de Google', icon: <Star size={22} strokeWidth={2.4} />, message: 'Todo comienza con una buena presencia digital.' },
+    { name: 'Soporte mensual y optimización', icon: <Headset size={22} strokeWidth={2.4} />, message: 'Convierte visitas en nuevas oportunidades.' },
   ];
+
+  const speechText =
+    services.find((s) => s.name === activeService)?.message ?? DEFAULT_SPEECH;
 
   return (
     <section
@@ -112,8 +119,8 @@ export function Services() {
         <ModernTowerSkyline className="w-full h-auto" />
       </motion.div>
 
-      <div className="container mx-auto px-6 max-w-7xl relative z-10 lg:pr-24 xl:pr-44">
-        <div className="max-w-2xl mb-10 md:mb-12">
+      <div className="container mx-auto px-6 max-w-7xl relative z-10 lg:pr-12 xl:pr-24">
+        <div className="max-w-2xl mb-8 md:mb-10">
           <FadeIn>
             <h2 className="font-display font-extrabold text-[clamp(2.1rem,3.9vw,3.3rem)] leading-[1.06] tracking-[-0.028em] text-[#FFF5E5] mb-4">
               Soluciones digitales para academias
@@ -126,28 +133,44 @@ export function Services() {
           </FadeIn>
         </div>
 
-        {/* Asymmetrical composition: digital consultant gestures toward the 14 service tiles */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          <div className="lg:col-span-4 xl:col-span-4 flex justify-center lg:justify-start">
+        {/* Asymmetrical editorial composition: digital consultant at ~90-100% of service grid height */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-5 items-end">
+          <div className="lg:col-span-5 xl:col-span-4 flex justify-center lg:justify-start">
             <BrandCharacter
               variant="casual"
-              speechText="Tu academia, conectada."
+              speechText={speechText}
               speechPosition="top-left"
               ambientDuration="8.5s"
               ambientDelay="0s"
               parallaxStrength={6}
-              className="w-[240px] sm:w-[280px] lg:w-full max-w-[355px] pt-7"
+              heightClassName="h-[430px] sm:h-[490px] lg:h-[580px] xl:h-[630px]"
             />
           </div>
 
-          <div className="lg:col-span-8 xl:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div
+            className="lg:col-span-7 xl:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5 md:gap-4"
+            onMouseLeave={() => setActiveService(null)}
+          >
             {services.map((service, index) => {
               const accent = accentColors[index % accentColors.length];
+              const isActive = activeService === service.name;
               return (
-                <FadeIn key={service.name} delay={0.04 * (index % 6)} direction="up">
-                  <div className="group h-full bg-[#FFF5E5] text-[#071C2C] border-[2.5px] border-[#071C2C] rounded-2xl p-4 flex items-center gap-3.5 shadow-[5px_5px_0_#071C2C] hover:-translate-x-0.5 hover:-translate-y-1 hover:shadow-[7px_7px_0_#FFC107] transition-all duration-200">
+                <FadeIn key={service.name} delay={0.03 * (index % 6)} direction="up">
+                  <button
+                    type="button"
+                    onMouseEnter={() => setActiveService(service.name)}
+                    onFocus={() => setActiveService(service.name)}
+                    onClick={() => setActiveService(service.name)}
+                    className={`w-full text-left group h-full bg-[#FFF5E5] text-[#071C2C] border-[2.5px] border-[#071C2C] rounded-2xl p-3.5 md:p-4 flex items-center gap-3.5 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FFC107] ${
+                      isActive
+                        ? '-translate-x-0.5 -translate-y-1 shadow-[7px_7px_0_#FFC107]'
+                        : 'shadow-[5px_5px_0_#071C2C] hover:-translate-x-0.5 hover:-translate-y-1 hover:shadow-[7px_7px_0_#FFC107]'
+                    }`}
+                  >
                     <div
-                      className="w-11 h-11 rounded-xl border-[2.5px] border-[#071C2C] flex items-center justify-center shrink-0 text-[#071C2C] group-hover:rotate-6 group-hover:scale-105 transition-transform duration-200"
+                      className={`w-10 h-10 md:w-11 md:h-11 rounded-xl border-[2.5px] border-[#071C2C] flex items-center justify-center shrink-0 text-[#071C2C] transition-transform duration-200 ${
+                        isActive ? 'rotate-6 scale-105' : 'group-hover:rotate-6 group-hover:scale-105'
+                      }`}
                       style={{ backgroundColor: accent }}
                     >
                       {service.icon}
@@ -155,7 +178,7 @@ export function Services() {
                     <span className="font-display font-bold text-sm md:text-[15px] leading-snug text-[#071C2C]">
                       {service.name}
                     </span>
-                  </div>
+                  </button>
                 </FadeIn>
               );
             })}

@@ -1,19 +1,28 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { GraduationCap, ClipboardCheck, Award, CreditCard, BellRing, FileText } from 'lucide-react';
 import { FadeIn } from './ui/FadeIn';
-import { StudentCertDashboard } from './illustrations/StudentCertDashboard';
+import { StudentCertDashboard, type TabKey } from './illustrations/StudentCertDashboard';
 import { GeoCircle } from './illustrations/PopPrimitives';
 import { DriftingCloud, FlyingBird, FloatingEduAsset } from './illustrations/PopAssets';
 import { BrandCharacter } from './illustrations/BrandCharacter';
 
+const TAB_MESSAGES: Record<TabKey, string> = {
+  alumnos: 'Gestiona tus alumnos desde un solo lugar.',
+  asistencia: 'Organiza el progreso de tus estudiantes.',
+  certificados: 'Simplifica la emisión de certificados.',
+};
+
 export function AddOn() {
+  const [speechText, setSpeechText] = useState('Tus alumnos, siempre organizados.');
+  const [activeFeature, setActiveFeature] = useState<string | null>(null);
+
   const features = [
-    { icon: <GraduationCap size={20} strokeWidth={2.5} />, title: 'Registro de alumnos', desc: 'Perfiles detallados por estudiante.', bg: '#FF5500', text: '#FFF5E5' },
-    { icon: <ClipboardCheck size={20} strokeWidth={2.5} />, title: 'Control de asistencia', desc: 'Seguimiento ágil por clase o curso.', bg: '#09B5BD', text: '#071C2C' },
-    { icon: <FileText size={20} strokeWidth={2.5} />, title: 'Exámenes de nivelación', desc: 'Evaluaciones automatizadas.', bg: '#FFC107', text: '#071C2C' },
-    { icon: <Award size={20} strokeWidth={2.5} />, title: 'Generación de certificados', desc: 'Diplomas en PDF al finalizar.', bg: '#FF3975', text: '#FFF5E5' },
-    { icon: <CreditCard size={20} strokeWidth={2.5} />, title: 'Estado de pagos', desc: 'Control de cuotas y mensualidades.', bg: '#A8D8CC', text: '#071C2C' },
-    { icon: <BellRing size={20} strokeWidth={2.5} />, title: 'Recordatorios y feedback', desc: 'Alertas de clases y encuestas de calidad.', bg: '#007D8C', text: '#FFF5E5' },
+    { icon: <GraduationCap size={20} strokeWidth={2.5} />, title: 'Registro de alumnos', desc: 'Perfiles detallados por estudiante.', bg: '#FF5500', text: '#FFF5E5', message: 'Gestiona tus alumnos desde un solo lugar.' },
+    { icon: <ClipboardCheck size={20} strokeWidth={2.5} />, title: 'Control de asistencia', desc: 'Seguimiento ágil por clase o curso.', bg: '#09B5BD', text: '#071C2C', message: 'Organiza el progreso de tus estudiantes.' },
+    { icon: <FileText size={20} strokeWidth={2.5} />, title: 'Exámenes de nivelación', desc: 'Evaluaciones automatizadas.', bg: '#FFC107', text: '#071C2C', message: 'Organiza el progreso de tus estudiantes.' },
+    { icon: <Award size={20} strokeWidth={2.5} />, title: 'Generación de certificados', desc: 'Diplomas en PDF al finalizar.', bg: '#FF3975', text: '#FFF5E5', message: 'Simplifica la emisión de certificados.' },
+    { icon: <CreditCard size={20} strokeWidth={2.5} />, title: 'Estado de pagos', desc: 'Control de cuotas y mensualidades.', bg: '#A8D8CC', text: '#071C2C', message: 'Gestiona tus alumnos desde un solo lugar.' },
+    { icon: <BellRing size={20} strokeWidth={2.5} />, title: 'Recordatorios y feedback', desc: 'Alertas de clases y encuestas de calidad.', bg: '#007D8C', text: '#FFF5E5', message: 'Organiza el progreso de tus estudiantes.' },
   ];
 
   return (
@@ -56,8 +65,8 @@ export function AddOn() {
       />
 
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
-        {/* Top row: Copy & 6 feature tiles */}
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-12 md:mb-14">
+        {/* Top row: Copy & 6 interactive feature tiles */}
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-10 md:mb-12">
           <div className="lg:col-span-5">
             <FadeIn>
               <p className="font-display font-bold text-sm text-[#007D8C] mb-3">
@@ -80,47 +89,67 @@ export function AddOn() {
           <div className="lg:col-span-7">
             <FadeIn delay={0.2}>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                {features.map((feat) => (
-                  <div
-                    key={feat.title}
-                    className="group bg-white border-[2.5px] border-[#071C2C] rounded-2xl p-3.5 flex items-start gap-3 shadow-[4px_4px_0_#071C2C] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#071C2C] transition-all duration-200"
-                  >
-                    <div
-                      className="w-10 h-10 rounded-xl border-2 border-[#071C2C] flex items-center justify-center shrink-0 group-hover:rotate-6 transition-transform duration-200"
-                      style={{ backgroundColor: feat.bg, color: feat.text }}
+                {features.map((feat) => {
+                  const isActive = activeFeature === feat.title;
+                  return (
+                    <button
+                      key={feat.title}
+                      type="button"
+                      onMouseEnter={() => {
+                        setActiveFeature(feat.title);
+                        setSpeechText(feat.message);
+                      }}
+                      onFocus={() => {
+                        setActiveFeature(feat.title);
+                        setSpeechText(feat.message);
+                      }}
+                      onClick={() => {
+                        setActiveFeature(feat.title);
+                        setSpeechText(feat.message);
+                      }}
+                      className={`text-left group bg-white border-[2.5px] border-[#071C2C] rounded-2xl p-3.5 flex items-start gap-3 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FF3975] ${
+                        isActive
+                          ? '-translate-y-0.5 shadow-[6px_6px_0_#FF3975]'
+                          : 'shadow-[4px_4px_0_#071C2C] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#FF3975]'
+                      }`}
                     >
-                      {feat.icon}
-                    </div>
-                    <div>
-                      <h3 className="font-display font-bold text-[#071C2C] text-sm leading-tight mb-1">
-                        {feat.title}
-                      </h3>
-                      <p className="text-xs text-[#071C2C]/75 leading-snug font-medium">
-                        {feat.desc}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+                      <div
+                        className="w-10 h-10 rounded-xl border-2 border-[#071C2C] flex items-center justify-center shrink-0 group-hover:rotate-6 transition-transform duration-200"
+                        style={{ backgroundColor: feat.bg, color: feat.text }}
+                      >
+                        {feat.icon}
+                      </div>
+                      <div>
+                        <h3 className="font-display font-bold text-[#071C2C] text-sm leading-tight mb-1">
+                          {feat.title}
+                        </h3>
+                        <p className="text-xs text-[#071C2C]/75 leading-snug font-medium">
+                          {feat.desc}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </FadeIn>
           </div>
         </div>
 
-        {/* Bottom asymmetrical showcase: academic specialist beside the interactive dashboard */}
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-end">
-          <div className="lg:col-span-4 flex justify-center lg:justify-start">
+        {/* Bottom asymmetrical showcase: academic specialist at ~85-95% of dashboard height */}
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-4 items-end">
+          <div className="lg:col-span-4 flex justify-center lg:justify-center">
             <BrandCharacter
               variant="certificates"
-              speechText="Tus alumnos, siempre organizados."
+              speechText={speechText}
               speechPosition="top-right"
               ambientDuration="9.2s"
               ambientDelay="1.4s"
               parallaxStrength={5}
-              className="w-[240px] sm:w-[275px] lg:w-full max-w-[330px] pt-7"
+              heightClassName="h-[380px] sm:h-[420px] lg:h-[420px] xl:h-[455px]"
             />
           </div>
 
-          <div className="lg:col-span-8 relative">
+          <div className="lg:col-span-8 relative lg:pb-2">
             <FloatingEduAsset
               asset="certificate"
               alt="Certificado digital generado"
@@ -130,12 +159,17 @@ export function AddOn() {
             <FloatingEduAsset
               asset="books"
               alt="Libros educativos"
-              className="hidden sm:block absolute -bottom-10 -right-4 w-20 lg:w-24 z-30 pointer-events-none"
+              className="hidden sm:block absolute -bottom-8 -right-4 w-20 lg:w-24 z-30 pointer-events-none"
               variant="alt"
               delay="1.2s"
             />
             <FadeIn delay={0.22} direction="left">
-              <StudentCertDashboard />
+              <StudentCertDashboard
+                onTabChange={(tab) => {
+                  setActiveFeature(null);
+                  setSpeechText(TAB_MESSAGES[tab]);
+                }}
+              />
             </FadeIn>
           </div>
         </div>

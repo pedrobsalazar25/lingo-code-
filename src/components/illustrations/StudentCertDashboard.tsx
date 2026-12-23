@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Award, CheckCircle2, ClipboardCheck, User, Sparkles } from 'lucide-react';
 import { POP_ASSETS } from './PopAssets';
 
-type TabKey = 'alumnos' | 'asistencia' | 'certificados';
+export type TabKey = 'alumnos' | 'asistencia' | 'certificados';
 
 interface StudentDemo {
   id: number;
@@ -22,7 +22,11 @@ const DEMO_STUDENTS: StudentDemo[] = [
   { id: 4, name: 'Diego Castillo', course: 'Alemán B1', progress: 100, paid: true, attended: true, color: '#FF5500' },
 ];
 
-export function StudentCertDashboard() {
+interface StudentCertDashboardProps {
+  onTabChange?: (tab: TabKey) => void;
+}
+
+export function StudentCertDashboard({ onTabChange }: StudentCertDashboardProps = {}) {
   const [activeTab, setActiveTab] = useState<TabKey>('alumnos');
   const [highlightRow, setHighlightRow] = useState(0);
   const [attendanceMap, setAttendanceMap] = useState<Record<number, boolean>>({
@@ -73,7 +77,10 @@ export function StudentCertDashboard() {
               <button
                 key={tab.key}
                 type="button"
-                onClick={() => setActiveTab(tab.key)}
+                onClick={() => {
+                  setActiveTab(tab.key);
+                  onTabChange?.(tab.key);
+                }}
                 className={`px-2.5 py-1 text-[11px] font-display font-bold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                   activeTab === tab.key
                     ? 'bg-[#FFC107] text-[#071C2C]'
@@ -116,14 +123,14 @@ export function StudentCertDashboard() {
 
           {/* Interactive view */}
           <div className="sm:col-span-8 p-5 min-h-[268px] flex flex-col justify-between bg-[#FFF5E5]">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               {activeTab === 'alumnos' && (
                 <motion.div
                   key="alumnos"
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.25 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22 }}
                   className="space-y-3"
                 >
                   {DEMO_STUDENTS.map((student, idx) => {
@@ -153,9 +160,9 @@ export function StudentCertDashboard() {
                             </div>
                             <div className="mt-1.5 h-2 rounded-full bg-[#071C2C]/12 overflow-hidden">
                               <motion.div
-                                initial={{ scaleX: 0 }}
+                                initial={false}
                                 animate={{ scaleX: student.progress / 100 }}
-                                transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                                transition={{ duration: 0.55, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
                                 className="h-full origin-left rounded-full"
                                 style={{ backgroundColor: student.color }}
                               />

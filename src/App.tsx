@@ -4,6 +4,7 @@
  */
 
 import React from 'react';
+import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { BottomNav } from './components/BottomNav';
 import { Hero } from './components/Hero';
@@ -20,24 +21,26 @@ import { TawkToChat } from './components/TawkToChat';
 
 export default function App() {
   return (
-    <div className="font-sans antialiased bg-[#FFF5E5] text-[#071C2C] relative min-h-screen pb-24 md:pb-0 overflow-x-clip">
-      <Navbar />
-      <BottomNav />
+    <MotionConfig reducedMotion="user">
+      <div className="font-sans antialiased bg-[#FFF5E5] text-[#071C2C] relative min-h-screen pb-24 md:pb-0 overflow-x-clip">
+        <Navbar />
+        <BottomNav />
 
-      <main className="relative z-10">
-        <Hero />
-        <Problem />
-        <Services />
-        <Plans />
-        <AddOn />
-        <Process />
-        <Benefits />
-        <CTA />
-        <Contact />
-      </main>
+        <main className="relative z-10">
+          <Hero />
+          <Problem />
+          <Services />
+          <Plans />
+          <AddOn />
+          <Process />
+          <Benefits />
+          <CTA />
+          <Contact />
+        </main>
 
-      <Footer />
-      <TawkToChat />
-    </div>
+        <Footer />
+        <TawkToChat />
+      </div>
+    </MotionConfig>
   );
 }

@@ -70,7 +70,7 @@ export function GrowthChartCity() {
         <rect x="387" y="160" width="8" height="12" fill="#071C2C" />
         <rect x="371" y="186" width="8" height="12" fill="#FFF5E5" className="animate-window-glow" style={{ animationDelay: '3s' }} />
 
-        {/* Animated growing bars */}
+        {/* Animated growing bars (visible by default, smoothly lifts to full height) */}
         {bars.map((bar, idx) => {
           const barHeight = bar.height * 1.65;
           const yTop = 272 - barHeight;
@@ -85,12 +85,12 @@ export function GrowthChartCity() {
               fill={bar.color}
               stroke="#071C2C"
               strokeWidth="3.5"
-              initial={{ scaleY: 0 }}
-              whileInView={{ scaleY: 1 }}
-              viewport={{ once: true, amount: 0.3 }}
+              initial={{ scaleY: 0.78, opacity: 1 }}
+              whileInView={{ scaleY: 1, opacity: 1 }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{
                 duration: 0.65,
-                delay: idx * 0.11,
+                delay: idx * 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
               style={{ transformOrigin: `${bar.x + 20}px 272px` }}
@@ -98,24 +98,24 @@ export function GrowthChartCity() {
           );
         })}
 
-        {/* Self-drawing curved upward arrow */}
+        {/* Self-drawing curved upward arrow (visible baseline before scrolling) */}
         <motion.path
           d="M22 216 C116 196 208 134 304 42"
           stroke="#071C2C"
           strokeWidth="10"
           strokeLinecap="round"
-          initial={{ pathLength: 0, opacity: 0.25 }}
+          initial={{ pathLength: 0.4, opacity: 0.9 }}
           whileInView={{ pathLength: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 1.1, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.95, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         />
         <motion.polygon
           points="318,28 282,41 305,66"
           fill="#071C2C"
-          initial={{ scale: 0, opacity: 0 }}
+          initial={{ scale: 0.9, opacity: 0.95 }}
           whileInView={{ scale: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.35, delay: 1.15, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.35, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
           style={{ transformOrigin: '302px 46px' }}
         />
 
