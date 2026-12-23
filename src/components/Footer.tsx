@@ -36,7 +36,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-8 mb-10">
           <div className="text-center md:text-left max-w-xs">
             <a href="#inicio" className="inline-flex items-center mb-4">
-              <div className="bg-[#FFF5E5] border-2 border-[#FFC107] p-2.5 rounded-xl">
+              <div>
                 <img src="/logo.png" alt="Lingo Code" className="h-8 w-auto" />
               </div>
             </a>
