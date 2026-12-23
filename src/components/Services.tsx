@@ -1,9 +1,8 @@
 import React from 'react';
-import { FadeIn } from './ui/FadeIn';
-import { 
-  MonitorSmartphone, 
-  MessageSquareShare, 
-  Settings2, 
+import {
+  MonitorSmartphone,
+  MessageSquareShare,
+  Settings2,
   CalendarDays,
   LayoutTemplate,
   FormInput,
@@ -13,60 +12,123 @@ import {
   MessageCircle,
   Clock,
   Star,
-  Headset
+  Headset,
+  Sparkles,
 } from 'lucide-react';
+import { FadeIn } from './ui/FadeIn';
+import { ModernTowerSkyline } from './illustrations/Landmarks';
+import { GeoCircle } from './illustrations/PopPrimitives';
+import { DriftingCloud, FlyingBird, FloatingEduAsset } from './illustrations/PopAssets';
 
 export function Services() {
+  const accentColors = ['#09B5BD', '#FFC107', '#FF3975', '#FF5500', '#A8D8CC'];
+
   const services = [
-    { name: "Diseño web & Landing pages", icon: <MonitorSmartphone size={24} /> },
-    { name: "Páginas de cursos", icon: <LayoutTemplate size={24} /> },
-    { name: "Formularios de contacto", icon: <FormInput size={24} /> },
-    { name: "Botón flotante de WhatsApp", icon: <MessageCircle size={24} /> },
-    { name: "Chat en vivo", icon: <MessageSquareShare size={24} /> },
-    { name: "Configuración de GHL CRM", icon: <Settings2 size={24} /> },
-    { name: "Pipelines de leads", icon: <Users size={24} /> },
-    { name: "Email/SMS follow-up", icon: <MailWarning size={24} /> },
-    { name: "Automatización de WhatsApp", icon: <BotMessageSquare size={24} /> },
-    { name: "Calendario de reservas", icon: <CalendarDays size={24} /> },
-    { name: "Recordatorios de clases de prueba", icon: <Clock size={24} /> },
-    { name: "AI chatbot", icon: <BotMessageSquare size={24} /> },
-    { name: "Solicitud de reseñas de Google", icon: <Star size={24} /> },
-    { name: "Soporte mensual y optimización", icon: <Headset size={24} /> },
+    { name: 'Diseño web & Landing pages', icon: <MonitorSmartphone size={22} strokeWidth={2.4} /> },
+    { name: 'Páginas de cursos', icon: <LayoutTemplate size={22} strokeWidth={2.4} /> },
+    { name: 'Formularios de contacto', icon: <FormInput size={22} strokeWidth={2.4} /> },
+    { name: 'Botón flotante de WhatsApp', icon: <MessageCircle size={22} strokeWidth={2.4} /> },
+    { name: 'Chat en vivo', icon: <MessageSquareShare size={22} strokeWidth={2.4} /> },
+    { name: 'Configuración de GHL CRM', icon: <Settings2 size={22} strokeWidth={2.4} /> },
+    { name: 'Pipelines de leads', icon: <Users size={22} strokeWidth={2.4} /> },
+    { name: 'Email/SMS follow-up', icon: <MailWarning size={22} strokeWidth={2.4} /> },
+    { name: 'Automatización de WhatsApp', icon: <BotMessageSquare size={22} strokeWidth={2.4} /> },
+    { name: 'Calendario de reservas', icon: <CalendarDays size={22} strokeWidth={2.4} /> },
+    { name: 'Recordatorios de clases de prueba', icon: <Clock size={22} strokeWidth={2.4} /> },
+    { name: 'AI chatbot', icon: <Sparkles size={22} strokeWidth={2.4} /> },
+    { name: 'Solicitud de reseñas de Google', icon: <Star size={22} strokeWidth={2.4} /> },
+    { name: 'Soporte mensual y optimización', icon: <Headset size={22} strokeWidth={2.4} /> },
   ];
 
   return (
-    <section id="servicios" className="py-24 bg-brand-darkblue/95 backdrop-blur-2xl text-white overflow-hidden relative">
-      {/* Background decorations */}
-      <div className="absolute top-0 right-0 w-full h-full bg-blue-900/10 blur-[120px] rounded-full translate-x-1/2 mix-blend-screen pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-orange/10 blur-[120px] rounded-full -translate-x-1/2 mix-blend-screen pointer-events-none"></div>
-      
-      <div className="container mx-auto px-6 max-w-7xl relative z-10">
-        <div className="mb-16 md:w-2/3">
+    <section
+      id="servicios"
+      className="py-20 md:py-28 bg-[#007D8C] text-[#FFF5E5] overflow-hidden relative border-b-[3px] border-[#071C2C]"
+    >
+      {/* Geometric travel poster background panels */}
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-0 left-0 w-44 h-full bg-[#071C2C]/25 hidden lg:block" />
+        <div className="absolute bottom-0 left-0 w-24 h-44 bg-[#09B5BD]/40 hidden md:block" />
+        <GeoCircle
+          color="#09B5BD"
+          animation="breathe"
+          className="absolute -top-24 left-[36%] w-64 h-64"
+          opacity={0.35}
+        />
+        <GeoCircle
+          color="#FFC107"
+          animation="float"
+          delay="1.8s"
+          className="hidden md:block absolute top-24 left-12 w-12 h-12"
+          opacity={0.9}
+        />
+      </div>
+
+      {/* Independent cloud, bird & educational layers */}
+      <DriftingCloud
+        size="small"
+        reverse
+        className="hidden md:block absolute top-12 right-56 w-28 opacity-90 z-0"
+        duration="26s"
+      />
+      <DriftingCloud
+        size="large"
+        className="hidden lg:block absolute bottom-0 left-10 w-36 opacity-85 z-0"
+        duration="30s"
+      />
+      <FlyingBird
+        color="pink"
+        direction="ltr"
+        duration="21s"
+        delay="3s"
+        className="hidden md:block absolute top-16 left-0 w-10 z-0"
+      />
+      <FloatingEduAsset
+        asset="graduationCap"
+        alt=""
+        className="hidden xl:block absolute bottom-10 left-8 w-20 z-10 pointer-events-none"
+        variant="alt"
+        duration="8s"
+      />
+
+      {/* Right edge modern tower skyline */}
+      <div aria-hidden="true" className="hidden lg:block absolute right-0 bottom-0 w-52 xl:w-60 z-0">
+        <ModernTowerSkyline className="w-full h-auto" />
+      </div>
+
+      <div className="container mx-auto px-6 max-w-7xl relative z-10 lg:pr-44 xl:pr-52">
+        <div className="max-w-2xl mb-12 md:mb-14">
           <FadeIn>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
+            <h2 className="font-display font-extrabold text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.08] tracking-[-0.025em] text-[#FFF5E5] mb-4">
               Soluciones digitales para academias
             </h2>
           </FadeIn>
-          <FadeIn delay={0.2}>
-            <p className="text-blue-100/80 text-lg">
+          <FadeIn delay={0.15}>
+            <p className="text-[#FFF5E5]/90 text-base md:text-lg leading-relaxed font-medium">
               Todo lo que necesitas para atraer, capturar y cerrar matrículas en un solo ecosistema integrado.
             </p>
           </FadeIn>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {services.map((service, index) => (
-            <FadeIn key={index} delay={0.1 + (index * 0.05)} direction="up">
-              <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-5 flex items-center gap-4 hover:bg-white/10 hover:border-white/20 transition-all duration-300 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
-                <div className="text-brand-orange">
-                  {service.icon}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+          {services.map((service, index) => {
+            const accent = accentColors[index % accentColors.length];
+            return (
+              <FadeIn key={service.name} delay={0.04 * (index % 6)} direction="up">
+                <div className="group h-full bg-[#FFF5E5] text-[#071C2C] border-[2.5px] border-[#071C2C] rounded-2xl p-4 md:p-5 flex items-center gap-3.5 shadow-[5px_5px_0_#071C2C] hover:-translate-x-0.5 hover:-translate-y-1 hover:shadow-[7px_7px_0_#FFC107] transition-all duration-200">
+                  <div
+                    className="w-11 h-11 rounded-xl border-[2.5px] border-[#071C2C] flex items-center justify-center shrink-0 text-[#071C2C] group-hover:rotate-6 group-hover:scale-105 transition-transform duration-200"
+                    style={{ backgroundColor: accent }}
+                  >
+                    {service.icon}
+                  </div>
+                  <span className="font-display font-bold text-sm md:text-[15px] leading-snug text-[#071C2C]">
+                    {service.name}
+                  </span>
                 </div>
-                <span className="font-medium text-sm text-blue-50 leading-tight">
-                  {service.name}
-                </span>
-              </div>
-            </FadeIn>
-          ))}
+              </FadeIn>
+            );
+          })}
         </div>
       </div>
     </section>

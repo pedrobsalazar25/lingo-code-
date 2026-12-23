@@ -1,77 +1,77 @@
 import React from 'react';
+import { Check } from 'lucide-react';
 import { FadeIn } from './ui/FadeIn';
-import { CheckCircle2, TrendingUp } from 'lucide-react';
+import { GrowthChartCity } from './illustrations/GrowthChartCity';
+import { GeoCircle } from './illustrations/PopPrimitives';
 
 export function Benefits() {
   const benefits = [
-    "Más interesados organizados",
-    "Respuesta más rápida",
-    "Menos leads perdidos",
-    "Mejor seguimiento",
-    "Más clases de prueba agendadas",
-    "Más alumnos inscritos",
-    "Mejor experiencia para el estudiante"
+    'Más interesados organizados',
+    'Respuesta más rápida',
+    'Menos leads perdidos',
+    'Mejor seguimiento',
+    'Más clases de prueba agendadas',
+    'Más alumnos inscritos',
+    'Mejor experiencia para el estudiante',
   ];
 
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section className="py-20 md:py-28 relative overflow-hidden bg-[#FFF5E5] border-b-[3px] border-[#071C2C]">
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
+        <GeoCircle
+          color="#A8D8CC"
+          animation="breathe"
+          className="hidden md:block absolute -top-16 -left-16 w-48 h-48"
+          opacity={0.7}
+        />
+        <GeoCircle
+          color="#FF3975"
+          animation="float"
+          delay="2s"
+          className="hidden lg:block absolute bottom-12 left-[46%] w-10 h-10"
+          opacity={0.85}
+        />
+      </div>
+
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
-          
-          <div className="lg:w-1/2">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left: Benefits Copy */}
+          <div className="lg:col-span-6">
             <FadeIn>
-              <div className="inline-flex items-center justify-center p-3 bg-brand-orange/20 text-brand-orange rounded-xl mb-6 backdrop-blur-md border border-brand-orange/20">
-                <TrendingUp size={28} />
-              </div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 text-brand-darkblue">
-                Diseñado para academias que quieren <span className="text-brand-orange">crecer con orden</span>
+              <h2 className="font-display font-extrabold text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] tracking-[-0.025em] text-[#071C2C] mb-5">
+                Diseñado para academias que quieren{' '}
+                <span className="text-[#FF5500]">crecer con orden</span>
               </h2>
             </FadeIn>
-            
-            <FadeIn delay={0.2}>
-              <p className="text-lg text-slate-600 mb-8 leading-relaxed">
+
+            <FadeIn delay={0.15}>
+              <p className="text-base md:text-lg text-[#071C2C]/80 mb-8 leading-relaxed font-medium">
                 El desorden cuesta matrículas. Implementa un sistema que te permita escalar tus alumnos sin aumentar tus horas de trabajo administrativo.
               </p>
             </FadeIn>
 
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid sm:grid-cols-2 gap-3.5">
               {benefits.map((benefit, index) => (
-                <FadeIn key={index} delay={0.3 + (index * 0.05)} direction="up">
-                  <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-brand-light transition-colors">
-                    <CheckCircle2 className="text-brand-orange shrink-0" size={20} />
-                    <span className="font-medium text-slate-700">{benefit}</span>
+                <FadeIn key={benefit} delay={0.15 + index * 0.05} direction="up">
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-white border-[2.5px] border-[#071C2C] shadow-[4px_4px_0_#071C2C] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#FFC107] transition-all duration-200">
+                    <span className="w-6 h-6 rounded-md bg-[#FF5500] border-2 border-[#071C2C] flex items-center justify-center shrink-0 text-white">
+                      <Check size={14} strokeWidth={3.5} />
+                    </span>
+                    <span className="font-display font-bold text-sm text-[#071C2C] leading-snug">
+                      {benefit}
+                    </span>
                   </div>
                 </FadeIn>
               ))}
             </div>
           </div>
 
-          <div className="lg:w-1/2 w-full">
-            <FadeIn delay={0.4} direction="left">
-              <div className="relative rounded-3xl overflow-hidden bg-white/40 backdrop-blur-xl aspect-square md:aspect-[4/3] flex items-center justify-center border border-white/60 shadow-[0_8px_32px_rgba(0,0,0,0.05)]">
-                {/* Abstract graphic representing growth & order */}
-                <div className="absolute inset-0 bg-gradient-to-br from-brand-lightblue/20 to-transparent"></div>
-                
-                <div className="relative z-10 w-3/4 space-y-4">
-                  <div className="h-12 bg-white/80 backdrop-blur-md border border-white rounded-xl shadow-sm w-full flex items-center px-4 gap-4 animate-float" style={{ animationDelay: '0s' }}>
-                    <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600"><CheckCircle2 size={14}/></div>
-                    <div className="h-3 w-1/3 bg-slate-200/80 rounded"></div>
-                  </div>
-                  <div className="h-12 bg-white/80 backdrop-blur-md border border-white rounded-xl shadow-sm w-5/6 flex items-center px-4 gap-4 animate-float" style={{ animationDelay: '0.5s' }}>
-                    <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600"><CheckCircle2 size={14}/></div>
-                    <div className="h-3 w-1/2 bg-slate-200/80 rounded"></div>
-                  </div>
-                  <div className="h-12 bg-white/80 backdrop-blur-md border border-white rounded-xl shadow-sm w-full flex items-center px-4 gap-4 animate-float" style={{ animationDelay: '1s' }}>
-                    <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600"><CheckCircle2 size={14}/></div>
-                    <div className="h-3 w-2/3 bg-slate-200/80 rounded"></div>
-                  </div>
-                  <div className="h-12 bg-white/30 backdrop-blur-sm border border-dashed border-slate-300 rounded-xl w-3/4 flex items-center px-4 gap-4">
-                  </div>
-                </div>
-              </div>
+          {/* Right: Illustrated Growth Chart Cityscape */}
+          <div className="lg:col-span-6">
+            <FadeIn delay={0.25} direction="left">
+              <GrowthChartCity />
             </FadeIn>
           </div>
-
         </div>
       </div>
     </section>

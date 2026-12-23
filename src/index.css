@@ -1,48 +1,364 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  
-  --color-brand-orange: #dd8239;
-  --color-brand-orange-hover: #c6712d;
-  --color-brand-darkblue: #1d4569;
-  --color-brand-lightblue: #68add7;
-  --color-brand-lightblue-light: #e6f3fa;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Pop-Geometry International Travel Poster Palette */
+  --color-pop-navy: #071C2C;
+  --color-pop-turquoise: #09B5BD;
+  --color-pop-teal: #007D8C;
+  --color-pop-yellow: #FFC107;
+  --color-pop-orange: #FF5500;
+  --color-pop-orange-hover: #E04B00;
+  --color-pop-pink: #FF3975;
+  --color-pop-mint: #A8D8CC;
+  --color-pop-cream: #FFF5E5;
+
+  /* Keep brand aliases harmonized so any shared utilities stay consistent */
+  --color-brand-orange: #FF5500;
+  --color-brand-orange-hover: #E04B00;
+  --color-brand-darkblue: #071C2C;
+  --color-brand-lightblue: #09B5BD;
+  --color-brand-lightblue-light: #A8D8CC;
 }
 
-body {
-  background-color: #ffffff;
-  color: #334155;
-  font-family: var(--font-sans);
-  overflow-x: hidden;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-@layer utilities {
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFF5E5;
+    overflow-x: clip;
   }
-  
+
+  body {
+    background-color: #FFF5E5;
+    color: #071C2C;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #FFC107;
+    color: #071C2C;
+  }
+}
+
+/* Reusable Pop-Geometry Utilities */
+@layer utilities {
+  .pop-border {
+    border: 2.5px solid #071C2C;
+  }
+
+  .pop-border-thick {
+    border: 3px solid #071C2C;
+  }
+
+  .pop-shadow-navy {
+    box-shadow: 6px 6px 0 #071C2C;
+  }
+
+  .pop-shadow-turquoise {
+    box-shadow: 8px 8px 0 #09B5BD;
+  }
+
+  .pop-shadow-yellow {
+    box-shadow: 8px 8px 0 #FFC107;
+  }
+
+  .pop-shadow-pink {
+    box-shadow: 8px 8px 0 #FF3975;
+  }
+
+  .pop-shadow-orange {
+    box-shadow: 8px 8px 0 #FF5500;
+  }
+
+  .pop-shadow-mint {
+    box-shadow: 8px 8px 0 #A8D8CC;
+  }
+
   .hide-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /* Ambient animations (compositor-only: transform & opacity) */
+  .animate-float {
+    animation: pop-float 8s ease-in-out infinite;
+  }
+
+  .animate-sun-rise {
+    animation: sun-rise 12s ease-in-out infinite;
+  }
+
+  .animate-breathe {
+    animation: pop-breathe 10s ease-in-out infinite;
+  }
+
+  .animate-drift-slow {
+    animation: drift-x 22s ease-in-out infinite;
+  }
+
+  .animate-drift-reverse {
+    animation: drift-x-reverse 24s ease-in-out infinite;
+  }
+
+  .animate-spin-very-slow {
+    animation: slow-spin 28s linear infinite;
+  }
+
+  .animate-orbit {
+    animation: orbit-spin 18s linear infinite;
+  }
+
+  .animate-orbit-reverse {
+    animation: orbit-spin-reverse 22s linear infinite;
+  }
+
+  .animate-bus-travel {
+    animation: bus-travel 18s linear infinite;
+  }
+
+  .animate-bird-glide {
+    animation: bird-glide 20s linear infinite;
+  }
+
+  .animate-bird-wing {
+    animation: bird-wing 1.4s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .animate-window-glow {
+    animation: window-glow 6s ease-in-out infinite;
+  }
+
+  .animate-clock-minute {
+    animation: clock-turn 24s linear infinite;
+  }
+
+  .animate-clock-hour {
+    animation: clock-turn 144s linear infinite;
+  }
+
+  .animate-flame-flicker {
+    animation: flame-flicker 2.8s ease-in-out infinite;
+    transform-origin: center bottom;
+  }
+
+  .animate-beacon-pulse {
+    animation: beacon-pulse 3.2s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .animate-cta-nudge {
+    animation: cta-nudge 3.6s ease-in-out infinite;
+  }
+
+  .animate-bus-hero-cruise {
+    animation: bus-hero-cruise 18s linear infinite;
+  }
+
+  .animate-bird-fly-ltr {
+    animation: bird-fly-ltr 20s linear infinite;
+  }
+
+  .animate-bird-fly-rtl {
+    animation: bird-fly-rtl 24s linear infinite;
+  }
+
+  .animate-edu-float {
+    animation: edu-float 7s ease-in-out infinite;
+  }
+
+  .animate-edu-float-alt {
+    animation: edu-float-alt 8.5s ease-in-out infinite;
+  }
+
+  .animate-chat-bounce {
+    animation: chat-bounce 2.2s ease-in-out infinite;
+  }
 }
 
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-15px); }
-  100% { transform: translateY(0px); }
+/* Keyframes */
+@keyframes bus-hero-cruise {
+  0% { transform: translateX(-115%); }
+  45% { transform: translateX(48%); }
+  53% { transform: translateX(48%); }
+  100% { transform: translateX(310%); }
+}
+
+@keyframes bird-fly-ltr {
+  0% { transform: translate3d(-120px, 8px, 0) rotate(-3deg); opacity: 0; }
+  8% { opacity: 1; }
+  30% { transform: translate3d(180px, -16px, 0) rotate(3deg); }
+  55% { transform: translate3d(420px, 4px, 0) rotate(-4deg); }
+  82% { transform: translate3d(680px, -12px, 0) rotate(2deg); opacity: 1; }
+  100% { transform: translate3d(880px, 6px, 0) rotate(-2deg); opacity: 0; }
+}
+
+@keyframes bird-fly-rtl {
+  0% { transform: translate3d(120px, 4px, 0) scaleX(-1) rotate(-3deg); opacity: 0; }
+  8% { opacity: 1; }
+  32% { transform: translate3d(-160px, -18px, 0) scaleX(-1) rotate(3deg); }
+  62% { transform: translate3d(-440px, 6px, 0) scaleX(-1) rotate(-3deg); }
+  88% { transform: translate3d(-700px, -10px, 0) scaleX(-1) rotate(2deg); opacity: 1; }
+  100% { transform: translate3d(-860px, 4px, 0) scaleX(-1) rotate(-2deg); opacity: 0; }
+}
+
+@keyframes edu-float {
+  0%, 100% { transform: translateY(0px) rotate(-4deg); }
+  50% { transform: translateY(-12px) rotate(4deg); }
+}
+
+@keyframes edu-float-alt {
+  0%, 100% { transform: translateY(0px) rotate(3deg); }
+  50% { transform: translateY(-10px) rotate(-5deg); }
+}
+
+@keyframes pop-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes sun-rise {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-14px) scale(1.035); }
+}
+
+@keyframes pop-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+@keyframes drift-x {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(26px); }
+}
+
+@keyframes drift-x-reverse {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(-28px); }
+}
+
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg) translateX(12px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(12px) rotate(-360deg); }
+}
+
+@keyframes orbit-spin-reverse {
+  from { transform: rotate(360deg) translateX(10px) rotate(-360deg); }
+  to { transform: rotate(0deg) translateX(10px) rotate(0deg); }
+}
+
+@keyframes bus-travel {
+  0% { transform: translateX(-260px); }
+  45% { transform: translateX(80px); }
+  55% { transform: translateX(80px); }
+  100% { transform: translateX(620px); }
+}
+
+@keyframes bird-glide {
+  0% { transform: translateX(-80px) translateY(0px); opacity: 0; }
+  8% { opacity: 1; }
+  50% { transform: translateX(280px) translateY(-18px); }
+  92% { opacity: 1; }
+  100% { transform: translateX(640px) translateY(6px); opacity: 0; }
+}
+
+@keyframes bird-wing {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.45); }
+}
+
+@keyframes window-glow {
+  0%, 35%, 100% { opacity: 0.25; }
+  50%, 75% { opacity: 1; }
+}
+
+@keyframes clock-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes flame-flicker {
+  0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+  50% { transform: scale(1.12) rotate(3deg); opacity: 1; }
+}
+
+@keyframes beacon-pulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.45; }
+  50% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes cta-nudge {
+  0%, 82%, 100% { transform: translateY(0px) scale(1); }
+  88% { transform: translateY(-4px) scale(1.025); }
+  94% { transform: translateY(0px) scale(1); }
+}
+
+@keyframes chat-bounce {
+  0%, 100% { transform: translateY(0px); }
+  15% { transform: translateY(-10px); }
+  30% { transform: translateY(0px); }
+  42% { transform: translateY(-5px); }
+  54% { transform: translateY(0px); }
+}
+
+/* Pause ambient motion nicely on reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-sun-rise,
+  .animate-breathe,
+  .animate-drift-slow,
+  .animate-drift-reverse,
+  .animate-spin-very-slow,
+  .animate-orbit,
+  .animate-orbit-reverse,
+  .animate-bus-travel,
+  .animate-bus-hero-cruise,
+  .animate-bird-glide,
+  .animate-bird-fly-ltr,
+  .animate-bird-fly-rtl,
+  .animate-bird-wing,
+  .animate-edu-float,
+  .animate-edu-float-alt,
+  .animate-window-glow,
+  .animate-clock-minute,
+  .animate-clock-hour,
+  .animate-flame-flicker,
+  .animate-beacon-pulse,
+  .animate-cta-nudge,
+  .animate-chat-bounce {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Simplify ambient movement intensity on mobile for crisp performance */
+@media (max-width: 767px) {
+  .animate-bus-travel {
+    animation-duration: 24s;
+  }
+  .animate-drift-slow,
+  .animate-drift-reverse {
+    animation-duration: 30s;
+  }
 }
